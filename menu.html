@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Menu - Tastes With Tales</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- ========================= -->
+<!-- NAVBAR -->
+<!-- ========================= -->
+
+
+<nav>
+
+
+<div class="logo">
+
+<img src="logo.png" alt="Logo">
+
+<span>Tastes With Tales</span>
+
+</div>
+
+
+
+<div class="nav-links">
+
+
+<a href="index.html">Home</a>
+
+<a href="about.html">About</a>
+
+<a href="menu.html">Menu</a>
+
+<a href="contact.html">Contact</a>
+
+
+
+<a href="#" id="cartBtn">
+
+🛒 Cart (<span id="cartCount">0</span>)
+
+</a>
+
+
+</div>
+
+
+</nav>
+
+
+
+
+
+<!-- ========================= -->
+<!-- MENU SECTION -->
+<!-- ========================= -->
+
+
+<section class="menu-page">
+
+
+<h1>Our Menu</h1>
+
+
+<p>
+Discover our delicious dishes prepared with fresh ingredients.
+</p>
+
+
+
+<div class="menu-container">
+
+
+
+<div class="card">
+
+
+<img src="pizza.jpg" alt="Pizza">
+
+
+<h3>Cheese Pizza</h3>
+
+
+<p>Price : ₹199</p>
+
+
+
+<button class="order-btn"
+onclick="openOrder('Cheese Pizza',199,'pizza.jpg')">
+
+Order Now
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<img src="burger.jpg" alt="Burger">
+
+
+<h3>Chicken Burger</h3>
+
+
+<p>Price : ₹149</p>
+
+
+
+<button class="order-btn"
+onclick="openOrder('Chicken Burger',149,'burger.jpg')">
+
+Order Now
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<img src="pasta.jpg" alt="Pasta">
+
+
+<h3>White Sauce Pasta</h3>
+
+
+<p>Price : ₹116</p>
+
+
+
+<button class="order-btn"
+onclick="openOrder('White Sauce Pasta',116,'pasta.jpg')">
+
+Order Now
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<img src="sandwich.jpg" alt="Sandwich">
+
+
+<h3>Sandwich</h3>
+
+
+<p>Price : ₹99</p>
+
+
+
+<button class="order-btn"
+onclick="openOrder('Sandwich',99,'sandwich.jpg')">
+
+Order Now
+
+</button>
+
+
+</div>
+
+<div class="card">
+
+
+<img src="milkshake.jpg" alt="Milkshake">
+
+
+<h3>Milkshake</h3>
+
+
+<p>Price : ₹67</p>
+
+
+
+<button class="order-btn"
+onclick="openOrder('Milkshake',67,'milkshake.jpg')">
+
+Order Now
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<img src="chicken rice.jpg" alt="Chicken Fried Rice">
+
+
+<h3>Chicken Fried Rice</h3>
+
+
+<p>Price : ₹199</p>
+
+
+
+<button class="order-btn"
+onclick="openOrder('Chicken Fried Rice',199,'chicken rice.jpg')">
+
+Order Now
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<img src="tacoos.jpg" alt="Chicken Tacos">
+
+
+<h3>Chicken Tacos</h3>
+
+
+<p>Price : ₹189</p>
+
+
+
+<button class="order-btn"
+onclick="openOrder('Chicken Tacos',189,'tacoos.jpg')">
+
+Order Now
+
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<!-- ========================= -->
+<!-- ORDER POPUP -->
+<!-- ========================= -->
+
+
+<div id="orderPopup" class="popup">
+
+
+<div class="popup-box">
+
+
+
+<div class="popup-left">
+
+
+<img src="our chef.jpg" alt="Chef">
+
+
+</div>
+
+
+
+
+
+<div class="popup-right">
+
+
+<h2>TASTES WITH TALES</h2>
+
+
+
+
+<img id="foodImage" src="" alt="Food Image">
+
+
+
+<p id="foodName"></p>
+
+
+<p id="foodPrice"></p>
+
+
+<p id="foodGST"></p>
+
+
+<p id="foodTotal"></p>
+
+
+
+
+<button id="placeBtn">
+
+🛒 Add to Cart
+
+</button>
+
+
+
+
+<button id="cancelBtn">
+
+❌ Cancel
+
+</button>
+
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+<!-- ========================= -->
+<!-- CART POPUP -->
+<!-- ========================= -->
+
+
+<div id="cartPopup" class="popup">
+
+
+<div class="popup-box">
+
+
+<div class="popup-right" style="width:100%;">
+
+
+
+<h2>🛒 Your Cart</h2>
+
+
+
+
+<div id="cartItems"></div>
+
+
+
+<h3 id="grandTotal"></h3>
+
+
+
+
+<button id="finalOrderBtn">
+
+Place Order
+
+</button>
+
+
+
+
+<div class="cart-close">
+
+
+<button onclick="closeCart()">
+
+Close
+
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<!-- ========================= -->
+<!-- SUCCESS POPUP -->
+<!-- ========================= -->
+
+
+<div id="successPopup" class="success-popup">
+
+
+<div class="success-box">
+
+
+<h2>
+✅ Order Successfully Placed!
+</h2>
+
+
+
+<p>
+
+Thank you for choosing
+
+<b>Tastes With Tales</b> ❤️
+
+</p>
+
+
+
+
+<button onclick="closeSuccess()">
+
+OK
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<!-- ========================= -->
+<!-- CANCEL POPUP -->
+<!-- ========================= -->
+
+
+<div id="cancelPopup" class="success-popup">
+
+
+<div class="success-box">
+
+
+<h2>
+
+❌ Order Cancelled
+
+</h2>
+
+
+
+<p>
+
+We hope to serve you again!
+
+</p>
+
+
+
+
+<button onclick="closeCancel()">
+
+OK
+
+</button>
+</div>
+
+
+</div>
+
+<footer>
+
+    <div class="footer-column">
+
+        <img src="logo.png" alt="Logo" class="footer-logo">
+
+        <h3>Tastes With Tales</h3>
+
+        <p>Fresh Food • Happy Mood</p>
+
+        <p>Serving happiness, one plate at a time.</p>
+
+    </div>
+
+    <div class="footer-column">
+
+        <h3>Quick Links</h3>
+
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="menu.html">Menu</a>
+        <a href="contact.html">Contact</a>
+
+    </div>
+
+    <div class="footer-column">
+
+        <h3>Contact Us</h3>
+
+        <p>📍 Trichy, Tamil Nadu</p>
+        <p>📞 +91 98765 43210</p>
+        <p>✉️ tastestales@gmail.com</p>
+
+    </div>
+
+    <div class="footer-column">
+
+        <h3>Follow Us</h3>
+
+        <p>📘 Facebook</p>
+        <p>📷 Instagram</p>
+        <p>▶️ YouTube</p>
+
+    </div>
+
+</footer>
+
+<p class="copyright">
+    © 2026 Tastes With Tales. All Rights Reserved.
+</p>
+
+<!-- ========================= -->
+<!-- SCRIPT -->
+<!-- ========================= -->
+
+
+<script src="script.js"></script>
+
+
+
+</body>
+
+</html>
